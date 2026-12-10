@@ -71,7 +71,6 @@
                 "lieu_publication",
                 "date_publication",
                 "emetteurs",
-                "personnalites",
                 "thematiques",
                 "contenu_markdown"
             ],
@@ -150,8 +149,7 @@
 
                 "personnalites": {
                     "type": "array",
-                    "minItems": 1,
-                    "description": "Personnalités signataires ou associées au communiqué, référencées par leur UUID issu de personnalites.json.",
+                    "description": "Personnalités signataires ou associées au communiqué. Optionnelles. Référencées par leur UUID issu de personnalites.json.",
                     "items": {
                         "type": "string",
                         "format": "uuid"

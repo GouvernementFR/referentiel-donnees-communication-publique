@@ -1,3 +1,17 @@
+## [0.2.5] - 2026-12-10
+
+### Modifié
+
+**Schéma des communiqués de presse (`communiques-de-presse/schema.json`, `communiques-de-presse/README.md`)**
+
+- `document.personnalites[]` : n'est plus obligatoire (retiré du tableau `required` de `document`, `minItems` supprimé). Un communiqué peut n'être associé à aucune personnalité.
+
+### Ajouté
+
+**Tests**
+
+- `tests/valid/sans_personnalites.jsonl` : communiqué sans `personnalites`
+
 ## [0.2.4] - 2026-10-06
 
 ### Corrigé
