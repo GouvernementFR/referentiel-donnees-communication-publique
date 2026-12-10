@@ -72,7 +72,8 @@
                 "date_publication",
                 "emetteurs",
                 "thematiques",
-                "contenu_markdown"
+                "contenu_markdown",
+                "code_identification"
             ],
             "additionalProperties": false,
             "properties": {
@@ -188,6 +189,12 @@
                 "contenu_markdown": {
                     "type": "string",
                     "description": "Corps complet du communiqué au format Markdown."
+                },
+
+                "code_identification": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{2}(-[0-9A-HJKMNP-TV-Z]{4}){4}$",
+                    "description": "Code d'identification imprimé dans le pied de page du PDF de cette version, que le lecteur saisit sur info.gouv.fr pour vérifier l'authenticité du document. Préfixe de deux lettres selon le type de document (CP pour un communiqué de presse), puis 16 caractères de l'alphabet base32 de Crockford (chiffres et lettres sauf I, L, O, U) en quatre groupes de quatre. Unique par version."
                 },
 
                 "contenu_pdf": {
