@@ -81,7 +81,7 @@ Le `nom` du ministère est figé au moment de la publication. Si un ministère e
 
 (2) Obligatoire uniquement si `document.contenu_pdf` est présent (l'objet lui-même est optionnel)
 
-L'algorithme de checksum est **SHA-256**. Un maximum de 4 pièces jointes est souhaitable.
+L'algorithme de checksum est **SHA-256**. Un document compte au plus 10 pièces jointes.
 
 ## Markdown
 

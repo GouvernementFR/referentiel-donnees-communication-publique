@@ -269,8 +269,8 @@
 
                 "pieces_jointes_annexes": {
                     "type": "array",
-                    "maxItems": 4,
-                    "description": "Pièces jointes annexes (max 4, fichiers ≤ 10 Mo).",
+                    "maxItems": 10,
+                    "description": "Pièces jointes annexes (max 10, fichiers ≤ 10 Mo).",
                     "items": {
                         "type": "object",
                         "required": ["libelle", "lien_telechargement", "poids", "mimetype"],

@@ -5,6 +5,7 @@
 **Schéma des communiqués de presse (`communiques-de-presse/schema.json`, `communiques-de-presse/README.md`)**
 
 - `document.personnalites[]` : n'est plus obligatoire (retiré du tableau `required` de `document`, `minItems` supprimé). Un communiqué peut n'être associé à aucune personnalité.
+- `document.pieces_jointes_annexes[]` : nombre maximal porté de 4 à 10 (`maxItems`).
 
 ### Ajouté
 
