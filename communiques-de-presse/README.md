@@ -54,12 +54,13 @@ Le `nom` du ministère est figé au moment de la publication. Si un ministère e
 | `document.emetteurs[].ministere_id`                     | UUID v4              | Oui         | ID du ministère émetteur, issu de `gouvernements-et-ministeres.json` (`gouvernements[].ministeres[]`)                     | `"f47ac10b-58cc-4372-a567-0e02b2c3d479"` |
 | `document.emetteurs[].gouvernement_id`                  | UUID v4              | Oui         | ID du gouvernement, issu de `gouvernements-et-ministeres.json`                                                            | `"a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d"` |
 | `document.emetteurs[].nom`                              | chaîne               | Oui         | Intitulé du ministère figé au moment de la publication                                                                    | `"Ministère de l'Intérieur"` |
-| `document.personnalites[]`                              | UUID v4              | Oui         | ID de la personnalité, issu de `personnalites.json`                                                                       | `"a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d"` |
+| `document.personnalites[]`                              | UUID v4              | Non         | ID de la personnalité, issu de `personnalites.json`                                                                       | `"a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d"` |
 | `document.thematiques[]`                                | UUID v4              | Oui         | ID de la thématique, issu de `thematiques.json` (min. 1)                                                                  | `"c3a1b2d4-e5f6-4789-abcd-ef0123456789"` |
 | `document.sous_thematiques[]`                           | UUID v4              | Non         | ID de la sous-thématique, issu de `thematiques.json`                                                                      | `"a7b8c9d0-e1f2-4a3b-4c5d-6e7f8a9b0c1d"` |
 | `document.mission_id`                                   | chaîne               | Non         | ID de la mission essentielle, issu de `missions-essentielles.json`                                                        | `"2_proteger"`                             |
 | `document.objet_id`                                     | chaîne               | Non         | ID court de l'objet de communication interministérielle, issu de `missions-essentielles.json`                             | `"2F_narcotrafics"` |
 | `document.contenu_markdown`                             | chaîne               | Oui         | Corps complet au format Markdown                                                                                          |  |
+| `document.code_identification`                          | chaîne               | Oui         | Code imprimé en pied de page du PDF, saisi sur info.gouv.fr pour vérifier l'authenticité. Unique par version (3)          | `"CP-4ANM-VEA6-ZE4X-7AWK"` |
 | `document.contenu_pdf.lien_telechargement`              | URL                  | Oui (2)     | URL de téléchargement (HTTPS). Chaque version PDF sera récupérée par info.gouv.fr et mise à disposition sous son domaine. |  |
 | `document.contenu_pdf.poids`                            | entier (octets)      | Oui (2)     | Poids du fichier                                                                                                          | `2048000` |
 | `document.contenu_pdf.checksum_sha256`                  | chaîne               | Non         | Empreinte SHA-256 du fichier en hexadécimal (64 caractères)                                                               | `"e3b0c44298fc1c149afbf4c8996fb924..."` |
@@ -81,7 +82,9 @@ Le `nom` du ministère est figé au moment de la publication. Si un ministère e
 
 (2) Obligatoire uniquement si `document.contenu_pdf` est présent (l'objet lui-même est optionnel)
 
-L'algorithme de checksum est **SHA-256**. Un maximum de 4 pièces jointes est souhaitable.
+(3) Préfixe de deux lettres selon le type de document (`CP` pour un communiqué de presse), puis 16 caractères de l'alphabet base32 de Crockford (chiffres et lettres sauf I, L, O, U) en quatre groupes de quatre
+
+L'algorithme de checksum est **SHA-256**. Un document compte au plus 10 pièces jointes.
 
 ## Markdown
 
